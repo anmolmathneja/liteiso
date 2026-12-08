@@ -1,0 +1,16 @@
+name: Build Void ISO
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build in Void
+        run: docker run --rm --privileged -v /dev:/dev -v "$PWD:/src" -w /src ghcr.io/void-linux/void-glibc-full:latest bash build-void.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lite-void-iso
+          path: lite-void-amd64.iso
+          compression-level: 0
