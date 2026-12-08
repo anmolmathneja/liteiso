@@ -1,0 +1,16 @@
+name: Build ISO
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build in Debian 13
+        run: docker run --rm --privileged -v "$PWD:/src" -w /src debian:trixie bash build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lite-iso
+          path: lite-amd64.iso
+          compression-level: 0
