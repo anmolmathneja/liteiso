@@ -8,7 +8,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Build in Void
-        run: docker run --rm --privileged -v /dev:/dev -v "$PWD:/src" -w /src ghcr.io/void-linux/void-glibc-full:latest bash build-void.sh
+                run: docker run --rm --privileged -v /dev:/dev -v "$PWD:/src" -w /src ghcr.io/void-linux/void-glibc-full:latest sh -c "xbps-install -Syu xbps && xbps-install -y bash && bash build-void.sh"
       - uses: actions/upload-artifact@v4
         with:
           name: lite-void-iso
